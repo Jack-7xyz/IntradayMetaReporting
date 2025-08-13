@@ -1,0 +1,34 @@
+# Meta API Configuration (load from environment variables)
+meta_api:
+  access_token: "${META_ACCESS_TOKEN}"
+  app_id: "${META_APP_ID}"
+  app_secret: "${META_APP_SECRET}"
+
+# Report Settings
+report_settings:
+  personal_timezone: "${PERSONAL_TIMEZONE}"
+  schedule: "${REPORT_SCHEDULE}"
+
+# Client Configuration - Load from environment variables
+clients:
+  - name: "Client A"
+    ad_account_id: "act_123456789"
+    timezone: "America/New_York"
+
+  - name: "Client B"
+    ad_account_id: "act_987654321"
+    timezone: "America/Los_Angeles"
+
+  - name: "Client C"
+    ad_account_id: "act_456789123"
+    timezone: "America/Chicago"
+
+# API Settings
+api_settings:
+  date_format: "%Y-%m-%d"
+  hour_format: "%H:00"
+
+# Output Settings
+output_settings:
+  table_format: "grid"
+  decimal_places: 2

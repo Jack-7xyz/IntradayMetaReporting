@@ -1,0 +1,44 @@
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Sensitive configuration
+config.yaml
+config_local.yaml
+
+# Target data (contains client names and targets)
+target/daily_targets.csv
+target/daily_targets_backup.csv
+target/client_models/
+
+# Template files (these are safe to commit)
+# templates/ is included in git
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp

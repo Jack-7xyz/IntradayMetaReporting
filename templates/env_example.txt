@@ -1,0 +1,13 @@
+# Meta API Configuration
+META_ACCESS_TOKEN=your_access_token_here
+META_APP_ID=your_app_id_here
+META_APP_SECRET=your_app_secret_here
+
+# Report Settings
+PERSONAL_TIMEZONE=Europe/London
+REPORT_SCHEDULE=daily
+
+# Client Configuration (comma-separated)
+CLIENT_NAMES=Client A,Client B,Client C
+CLIENT_AD_ACCOUNT_IDS=act_123456789,act_987654321,act_456789123
+CLIENT_TIMEZONES=America/New_York,America/Los_Angeles,America/Chicago

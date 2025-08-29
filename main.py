@@ -160,11 +160,8 @@ class MetaAdvertisingTracker:
         
         print(f"🔍 Running daily performance report for {date}...")
         
-        # Get targets for this date
-        targets = self.target_loader.get_targets_for_date(date)
-        
-        if not targets:
-            return f"No targets found for {date}"
+        # Get targets for this date (can be empty list if no targets found)
+        targets = self.target_loader.get_targets_for_date(date) or []
         
         def get_meta_data_for_client(client, target_date):
             """Get Meta data for a specific client and date."""
@@ -183,28 +180,27 @@ class MetaAdvertisingTracker:
         for client in self.config.clients:
             client_name = client['name']
             
-            # Get target for this client and date
+            # Get target for this client and date (default to 0 if not found)
             client_target = next((t for t in targets if t['client_name'] == client_name), None)
-            
-            if not client_target:
-                continue
+            daily_spend_target = client_target['daily_spend_target'] if client_target else 0
+            daily_roas_target = client_target['daily_roas_target'] if client_target else 0
             
             # Process this client's data
             try:
                 hourly_data = get_meta_data_for_client(client, date)
                 
                 if hourly_data:
-                    # Process client data using the hour breakdown model
+                    # Process client data using the hour breakdown model (unified approach)
                     client_processed_data = self.hour_model._process_client_data(
                         client_name,
                         self.hour_model.timezone_utils.get_client_timezone(client),
                         hourly_data,
-                        client_target['daily_spend_target'],
-                        client_target['daily_roas_target'],
+                        daily_spend_target,
+                        daily_roas_target,
                         date
                     )
                     
-                    # Generate simple report for this client
+                    # Generate simple report for this client (unified approach)
                     client_report = self.output_formatter.format_simple_report(
                         client_processed_data,
                         client_name,
@@ -239,11 +235,8 @@ class MetaAdvertisingTracker:
         
         print(f"🔍 Running current time performance report for {date}...")
         
-        # Get targets for this date
-        targets = self.target_loader.get_targets_for_date(date)
-        
-        if not targets:
-            return f"No targets found for {date}"
+        # Get targets for this date (can be empty list if no targets found)
+        targets = self.target_loader.get_targets_for_date(date) or []
         
         def get_meta_data_for_client(client, target_date):
             """Get Meta data for a specific client and date."""
@@ -262,28 +255,27 @@ class MetaAdvertisingTracker:
         for client in self.config.clients:
             client_name = client['name']
             
-            # Get target for this client and date
+            # Get target for this client and date (default to 0 if not found)
             client_target = next((t for t in targets if t['client_name'] == client_name), None)
-            
-            if not client_target:
-                continue
+            daily_spend_target = client_target['daily_spend_target'] if client_target else 0
+            daily_roas_target = client_target['daily_roas_target'] if client_target else 0
             
             # Process this client's data
             try:
                 hourly_data = get_meta_data_for_client(client, date)
                 
                 if hourly_data:
-                    # Process client data using the hour breakdown model for current time
+                    # Process client data using the hour breakdown model for current time (unified approach)
                     client_processed_data = self.hour_model._process_client_data_current_time(
                         client_name,
                         self.hour_model.timezone_utils.get_client_timezone(client),
                         hourly_data,
-                        client_target['daily_spend_target'],
-                        client_target['daily_roas_target'],
+                        daily_spend_target,
+                        daily_roas_target,
                         date
                     )
                     
-                    # Generate simple report for this client
+                    # Generate simple report for this client (unified approach)
                     client_report = self.output_formatter.format_simple_report(
                         client_processed_data,
                         client_name,
